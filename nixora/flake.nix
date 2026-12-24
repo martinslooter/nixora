@@ -10,7 +10,7 @@
       system = "x86_64-linux";
 
       modules = [
-        ./hosts/workstation/configuration.nix
+        ./hosts/workstation/default.nix
       ];
     };
   };
