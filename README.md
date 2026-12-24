@@ -2,6 +2,7 @@
 Nixora Linux
 
 ## Structure
+```text
   nixora/
   ├── flake.nix
   ├── flake.lock
@@ -21,3 +22,4 @@ Nixora Linux
       ├── desktop/
       │   └── sway.nix
       └── applications/
+```
