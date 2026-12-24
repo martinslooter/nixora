@@ -1,5 +1,11 @@
 # nixora
 Nixora Linux
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/nixora-logo-for-dark-background.svg">
+    <img alt="Nixora Linux" src="assets/nixora-logo-for-light-background.svg" width="420">
+  </picture>
+</p>
 
 ## Structure
 ```text
