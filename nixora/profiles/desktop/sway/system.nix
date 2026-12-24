@@ -7,9 +7,9 @@
     xwayland.enable = true;
 
     extraPackages = with pkgs; [
-      waybar
       rofi
-      dunst
+      libnotify
+      pavucontrol
       foot
       swaylock
       swayidle
