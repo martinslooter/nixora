@@ -10,6 +10,7 @@
       ./hardware-configuration.nix
       ../../profiles/base.nix
       ../../profiles/system
+      ../../profiles/desktop/sway
     ];
 
   # nix.settings.experimental-features = [ "nix-command" "flakes" ];
