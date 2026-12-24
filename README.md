@@ -1,5 +1,4 @@
-# nixora
-Nixora Linux
+# Nixora Linux
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/nixora-logo-for-dark-background.svg">
