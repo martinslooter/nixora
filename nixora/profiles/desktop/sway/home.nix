@@ -7,8 +7,11 @@
     # Sway is installed and managed by NixOS.
     package = null;
 
-    # NixOS manages the Sway systemd session integration.
-    systemd.enable = false;
+    # Home Manager manages the Sway systemd session integration.
+    systemd = {
+      enable = true;
+      dbusImplementation = "broker";
+    };
 
     # Home Manager cannot validate without its own Sway package.
     checkConfig = false;
