@@ -8,25 +8,45 @@
 
 ## Structure
 ```text
-nixora/
-├── flake.nix
-├── flake.lock
-├── hosts/
-│   └── workstation/
-│       ├── default.nix
-│       ├── hardware-configuration.nix
-│       └── disko.nix
-├── modules/
-│   └── nixora/
-│       ├── defaults.nix
-│       ├── identity.nix
-│       └── release.nix
-└── profiles/
-    ├── base.nix
-    ├── system/
-    ├── desktop/
-    │   └── sway.nix
-    └── applications/
+nixora
+    ├── assets
+    │   └── logos
+    │       ├── nixora-icon.svg
+    │       ├── nixora-logo-for-dark-background.svg
+    │       └── nixora-logo-for-light-background.svg
+    ├── LICENSE
+    ├── LICENSE-DOCUMENTATION
+    ├── nixora
+    │   ├── flake.lock
+    │   ├── flake.nix
+    │   ├── hosts
+    │   │   └── workstation
+    │   │       ├── default.nix
+    │   │       ├── disko.nix
+    │   │       └── hardware-configuration.nix
+    │   ├── modules
+    │   │   ├── home-manager
+    │   │   │   └── default.nix
+    │   │   └── nixora
+    │   │       ├── defaults.nix
+    │   │       ├── identity.nix
+    │   │       └── release.nix
+    │   └── profiles
+    │       ├── base.nix
+    │       ├── desktop
+    │       │   └── sway
+    │       │       ├── default.nix
+    │       │       ├── home.nix
+    │       │       ├── system.nix
+    │       │       └── waybar
+    │       │           ├── config.json
+    │       │           └── style.css
+    │       ├── home
+    │       │   └── default.nix
+    │       └── system
+    │           └── default.nix
+    ├── README.md
+    └── TRADEMARK.md
 ```
 
 ## License
