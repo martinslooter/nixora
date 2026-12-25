@@ -56,5 +56,5 @@ nixora
 
 ## License
 - Code, including code examples: [MIT](LICENSE)
-- Documentation text: [CC BY 4.0](LICENSE-DOCUMENTATION), which applies instead of MIT
+- Documentation text: [CC BY 4.0](LICENSE-DOCUMENTATION.md), which applies instead of MIT
 - Name and logos: © 2026 Martin Slooter, not covered by either license. See the [trademark policy](TRADEMARK.md).
