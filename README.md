@@ -30,6 +30,6 @@ nixora/
 ```
 
 ## License
-The code is licensed under the MIT License. The Nixora Linux name and
-logos are not covered by it; please don't use them for forks or derived
-distributions without permission.
+- Code, including code examples: [MIT](LICENSE)
+- Documentation text: [CC BY 4.0](LICENSE-DOCUMENTATION.md), which applies instead of MIT
+- Name and logos: © 2026 Martin Slooter, not covered by either license. See the [trademark policy](TRADEMARK.md).
