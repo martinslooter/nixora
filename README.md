@@ -6,6 +6,11 @@
   </picture>
 </p>
 
+An independent Linux distribution based on NixOS, with a preconfigured
+Sway desktop.
+
+> **Status:** early development, not ready for daily use.
+
 ## Structure
 ```text
 nixora
