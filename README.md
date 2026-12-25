@@ -20,7 +20,7 @@ nixora
     │       ├── nixora-logo-for-dark-background.svg
     │       └── nixora-logo-for-light-background.svg
     ├── LICENSE
-    ├── LICENSE-DOCUMENTATION
+    ├── LICENSE-DOCUMENTATION.md
     ├── nixora
     │   ├── flake.lock
     │   ├── flake.nix
