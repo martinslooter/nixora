@@ -53,4 +53,42 @@
     "sway-session.target"
   ];
 
+  # Manage idle locking and display power with the Sway session.
+  services.swayidle = {
+    enable = true;
+
+    timeouts = [
+      {
+        timeout = 300;
+        command = "${pkgs.swaylock}/bin/swaylock -f -c 000000";
+      }
+      {
+        timeout = 600;
+        command = "${pkgs.sway}/bin/swaymsg 'output * power off'";
+        resumeCommand = "${pkgs.sway}/bin/swaymsg 'output * power on'";
+      }
+    ];
+
+    events = {
+      before-sleep = "${pkgs.swaylock}/bin/swaylock -f -c 000000";
+    };
+  };
+
+  # Graphical PolicyKit authentication agent, matching Fedora Sway Atomic.
+  systemd.user.services.lxqt-policykit-agent = {
+    Unit = {
+      Description = "LXQt PolicyKit Authentication Agent";
+      After = [ "sway-session.target" ];
+      PartOf = [ "sway-session.target" ];
+    };
+
+    Service = {
+      ExecStart = "${pkgs.lxqt.lxqt-policykit}/bin/lxqt-policykit-agent";
+      Restart = "on-failure";
+    };
+
+    Install = {
+      WantedBy = [ "sway-session.target" ];
+    };
+  };
 }

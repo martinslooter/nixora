@@ -31,4 +31,7 @@
   };
 
   services.power-profiles-daemon.enable = true;
+
+  # Realtime scheduling support for PipeWire.
+  security.rtkit.enable = true;
 }
