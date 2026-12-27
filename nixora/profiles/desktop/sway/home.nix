@@ -1,5 +1,9 @@
 { pkgs, ... }:
 
+let
+  theme = import ../../themes/gruvbox-dark.nix;
+in
+
 {
   wayland.windowManager.sway = {
     enable = true;
@@ -19,6 +23,23 @@
     # Keep XWayland enabled.
     xwayland = true;
 
+    extraConfig = ''
+      workspace number 1
+
+      output * bg ${./wallpaper/gruvforest-4k.png} fill
+
+      default_border pixel 1
+      default_floating_border pixel 1
+
+      titlebar_border_thickness 2
+      titlebar_padding 4 2
+
+      gaps inner 2
+      gaps outer 0
+
+      hide_edge_borders none
+    '';
+
     config = {
       modifier = "Mod4";
       terminal = "foot";
@@ -26,6 +47,50 @@
 
       # Waybar is managed by its own Home Manager systemd service.
       bars = [];
+
+        colors = {
+          focused = {
+            border = theme.focusedBorder;
+            background = theme.bg1;
+            text = theme.fg;
+            indicator = theme.yellow;
+            childBorder = theme.focusedBorder;
+          };
+
+          focusedInactive = {
+            border = theme.bg3;
+            background = theme.bg1;
+            text = theme.fg4;
+            indicator = theme.bg3;
+            childBorder = theme.bg3;
+          };
+
+          unfocused = {
+            border = theme.bg2;
+            background = theme.bg;
+            text = theme.fg4;
+            indicator = theme.bg2;
+            childBorder = theme.bg2;
+          };
+
+          urgent = {
+            border = theme.red;
+            background = theme.red;
+            text = theme.fg;
+            indicator = theme.orange;
+            childBorder = theme.red;
+          };
+
+          placeholder = {
+            border = theme.bg2;
+            background = theme.bg;
+            text = theme.fg4;
+            indicator = theme.bg2;
+            childBorder = theme.bg2;
+          };
+
+          background = theme.bg;
+        };
     };
   };
 
@@ -37,11 +102,53 @@
       (builtins.fromJSON (builtins.readFile ./waybar/config.json))
     ];
 
-    style = ./waybar/style.css;
+    style = builtins.replaceStrings (map (name: "@${name}@") (builtins.attrNames theme)) (builtins.attrValues theme) (builtins.readFile ./waybar/style.css);
 
     systemd = {
       enable = true;
       targets = [ "sway-session.target" ];
+    };
+  };
+
+  programs.foot = {
+    enable = true;
+    settings = {
+      main = {
+        term = "xterm-256color";
+        font = "0xProto Nerd Font:size=14";
+        pad = "12x12";
+      };
+
+      csd = {
+        preferred = "none";
+      };
+
+      colors-dark = {
+        alpha = "0.95";
+        background = "282828";
+        foreground = "ebdbb2";
+
+        regular0 = "282828";
+        regular1 = "cc241d";
+        regular2 = "98971a";
+        regular3 = "d79921";
+        regular4 = "458588";
+        regular5 = "b16286";
+        regular6 = "689d6a";
+        regular7 = "a89984";
+
+        bright0 = "928374";
+        bright1 = "fb4934";
+        bright2 = "b8bb26";
+        bright3 = "fabd2f";
+        bright4 = "83a598";
+        bright5 = "d3869b";
+        bright6 = "8ec07c";
+        bright7 = "ebdbb2";
+
+        selection-background = "504945";
+        selection-foreground = "ebdbb2";
+      };
     };
   };
 
