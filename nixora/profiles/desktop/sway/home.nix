@@ -38,6 +38,8 @@ in
       gaps outer 0
 
       hide_edge_borders none
+
+      bindsym Mod4+Ctrl+Escape exec ${pkgs.swaylock}/bin/swaylock -f -c 000000
     '';
 
     config = {
@@ -48,49 +50,49 @@ in
       # Waybar is managed by its own Home Manager systemd service.
       bars = [];
 
-        colors = {
-          focused = {
-            border = theme.focusedBorder;
-            background = theme.bg1;
-            text = theme.fg;
-            indicator = theme.yellow;
-            childBorder = theme.focusedBorder;
-          };
-
-          focusedInactive = {
-            border = theme.bg3;
-            background = theme.bg1;
-            text = theme.fg4;
-            indicator = theme.bg3;
-            childBorder = theme.bg3;
-          };
-
-          unfocused = {
-            border = theme.bg2;
-            background = theme.bg;
-            text = theme.fg4;
-            indicator = theme.bg2;
-            childBorder = theme.bg2;
-          };
-
-          urgent = {
-            border = theme.red;
-            background = theme.red;
-            text = theme.fg;
-            indicator = theme.orange;
-            childBorder = theme.red;
-          };
-
-          placeholder = {
-            border = theme.bg2;
-            background = theme.bg;
-            text = theme.fg4;
-            indicator = theme.bg2;
-            childBorder = theme.bg2;
-          };
-
-          background = theme.bg;
+      colors = {
+        focused = {
+          border = theme.focusedBorder;
+          background = theme.bg1;
+          text = theme.fg;
+          indicator = theme.yellow;
+          childBorder = theme.focusedBorder;
         };
+
+        focusedInactive = {
+          border = theme.bg3;
+          background = theme.bg1;
+          text = theme.fg4;
+          indicator = theme.bg3;
+          childBorder = theme.bg3;
+        };
+
+        unfocused = {
+          border = theme.bg2;
+          background = theme.bg;
+          text = theme.fg4;
+          indicator = theme.bg2;
+          childBorder = theme.bg2;
+        };
+
+        urgent = {
+          border = theme.red;
+          background = theme.red;
+          text = theme.fg;
+          indicator = theme.orange;
+          childBorder = theme.red;
+        };
+
+        placeholder = {
+          border = theme.bg2;
+          background = theme.bg;
+          text = theme.fg4;
+          indicator = theme.bg2;
+          childBorder = theme.bg2;
+        };
+
+        background = theme.bg;
+      };
     };
   };
 
