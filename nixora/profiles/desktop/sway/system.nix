@@ -14,7 +14,7 @@
       swaylock
       swayidle
       swaybg
-      kanshi
+      wdisplays
       grim
       slurp
       wl-clipboard

@@ -47,6 +47,24 @@
 
   wayland.systemd.target = "sway-session.target";
 
+  # Automatically configure displays when monitor connections change.
+  services.kanshi = {
+    enable = true;
+
+    settings = [
+      {
+        profile = {
+          name = "default";
+          outputs = [
+            {
+              criteria = "*";
+            }
+          ];
+        };
+      }
+    ];
+  };
+
   services.dunst.enable = true;
 
   systemd.user.services.dunst.Install.WantedBy = [
