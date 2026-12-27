@@ -1,0 +1,17 @@
+[SddmGreeterTheme]
+Name=Nixora
+Description=Nixora Sway Theme
+Author=Nixora Project
+Copyright=(c) 2026, Nixora Project
+License=CC-BY-SA-3.0 AND MIT
+Type=sddm-theme
+Version=0.1.0
+Website=https://github.com/martinslooter/nixora
+Screenshot=03-nixora.jpg
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Email=
+Theme-Id=03-nixora
+Theme-API=2.0
+QtVersion=6

@@ -1,5 +1,43 @@
+
 { pkgs, ... }:
 
+let
+  sddmGreeterConfig = pkgs.writeText "sddm-sway.conf" ''
+    ${builtins.readFile ./sddm/sway.conf}
+  '';
+
+  sddmSwayCompositor = pkgs.writeShellScript "sddm-sway-compositor" ''
+    export WLR_RENDERER=pixman
+    export WLR_DRM_NO_ATOMIC=1
+
+    exec ${pkgs.sway}/bin/sway \
+      --config ${sddmGreeterConfig} \
+      "$@"
+  '';
+
+  sddmNixoraTheme = pkgs.stdenvNoCC.mkDerivation {
+    pname = "sddm-nixora-theme";
+    version = "0.1.0";
+
+    src = ./sddm/03-nixora;
+    dontUnpack = true;
+    dontBuild = true;
+
+    installPhase = ''
+      themeDir="$out/share/sddm/themes/03-nixora"
+      mkdir -p "$themeDir"
+
+      cp -r "$src"/. "$themeDir"/
+
+      rm "$themeDir/theme.conf"
+
+      printf '%s\n' \
+        '[General]' \
+        'background=${./wallpaper/gruvforest-4k.png}' \
+        > "$themeDir/theme.conf"
+  '';
+  };
+in
 {
   programs.sway = {
     enable = true;
@@ -30,8 +68,36 @@
     ];
   };
 
+  services.displayManager.sessionPackages = [
+    pkgs.sway
+  ];
+
+  environment.systemPackages = [
+    sddmNixoraTheme
+  ];
+
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+
+    settings = {
+      General = {
+        DisplayServer = "wayland";
+        GreeterEnvironment = "QT_WAYLAND_SHELL_INTEGRATION=xdg-shell";
+      };
+
+      Wayland = {
+        CompositorCommand = "${sddmSwayCompositor}";
+      };
+
+      Theme = {
+        Current = "03-nixora";
+      };
+    };
+  };
+
   services.power-profiles-daemon.enable = true;
 
-  # Realtime scheduling support for PipeWire.
   security.rtkit.enable = true;
 }
+
