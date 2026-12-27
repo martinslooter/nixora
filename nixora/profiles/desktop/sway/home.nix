@@ -201,6 +201,14 @@ in
     };
   };
 
+  programs.swaylock = {
+    enable = true;
+    settings = {
+      image = "${./wallpaper/gruvforest-4k.png}";
+      scaling = "fill";
+    };
+  };
+
   # Graphical PolicyKit authentication agent, matching Fedora Sway Atomic.
   systemd.user.services.lxqt-policykit-agent = {
     Unit = {
