@@ -146,17 +146,17 @@ in
 
       colors-dark = {
         alpha = "0.95";
-        background = "282828";
-        foreground = "ebdbb2";
+        background = builtins.substring 1 6 theme.bg;
+        foreground = builtins.substring 1 6 theme.fg;
 
-        regular0 = "282828";
-        regular1 = "cc241d";
-        regular2 = "98971a";
-        regular3 = "d79921";
-        regular4 = "458588";
-        regular5 = "b16286";
-        regular6 = "689d6a";
-        regular7 = "a89984";
+        regular0 = builtins.substring 1 6 theme.bg;
+        regular1 = builtins.substring 1 6 theme.red;
+        regular2 = builtins.substring 1 6 theme.green;
+        regular3 = builtins.substring 1 6 theme.yellow;
+        regular4 = builtins.substring 1 6 theme.blue;
+        regular5 = builtins.substring 1 6 theme.purple;
+        regular6 = builtins.substring 1 6 theme.aqua;
+        regular7 = builtins.substring 1 6 theme.fg4;
 
         bright0 = "928374";
         bright1 = "fb4934";
@@ -165,10 +165,10 @@ in
         bright4 = "83a598";
         bright5 = "d3869b";
         bright6 = "8ec07c";
-        bright7 = "ebdbb2";
+        bright7 = builtins.substring 1 6 theme.fg;
 
-        selection-background = "504945";
-        selection-foreground = "ebdbb2";
+        selection-background = builtins.substring 1 6 theme.bg2;
+        selection-foreground = builtins.substring 1 6 theme.fg;
       };
     };
   };
