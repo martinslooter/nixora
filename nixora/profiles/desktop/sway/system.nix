@@ -92,6 +92,8 @@ in
 
       Theme = {
         Current = "03-nixora";
+        CursorTheme = "Adwaita";
+        CursorSize = 24;
       };
     };
   };

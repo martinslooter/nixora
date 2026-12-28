@@ -15,6 +15,12 @@
       system = "x86_64-linux";
 
       modules = [
+        ({ ... }: {
+           nixpkgs.overlays = [
+              (import ./overlays/sddm.nix)
+           ];
+        })
+
         ./hosts/workstation/default.nix
 
         home-manager.nixosModules.home-manager
