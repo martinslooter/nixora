@@ -68,6 +68,13 @@ in
     ];
   };
 
+  xdg.portal.wlr.settings = {
+    screencast = {
+      chooser_type = "dmenu";
+      chooser_cmd = "${pkgs.rofi}/bin/rofi -dmenu -i -p 'Share screen'";
+    };
+  };
+
   services.displayManager.sessionPackages = [
     pkgs.sway
   ];

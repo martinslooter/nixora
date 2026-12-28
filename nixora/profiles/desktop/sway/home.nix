@@ -5,6 +5,8 @@ let
 in
 
 {
+  home.file."screenshots/.keep".text = "";
+
   wayland.windowManager.sway = {
     enable = true;
 
@@ -40,6 +42,23 @@ in
       hide_edge_borders none
 
       bindsym Mod4+Ctrl+Escape exec ${pkgs.swaylock}/bin/swaylock -f -c 000000
+
+      # Make screenshots, save them and copy them to the clipboard.
+      set $shotdir ~/screenshots
+      bindsym Mod4+p exec sh -c 'f=$shotdir/screenshot-$(date +%Y%m%d-%H%M%S).png; grim -g "$(slurp)" "$f" && wl-copy < "$f"'
+
+      # Inhibit idle handling while an application is fullscreen.
+      for_window [app_id=".*"] inhibit_idle fullscreen
+
+      # Standard multimedia keys.
+      bindsym XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%+
+      bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-
+      bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+      bindsym XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+
+      bindsym XF86AudioPlay exec playerctl play-pause
+      bindsym XF86AudioNext exec playerctl next
+      bindsym XF86AudioPrev exec playerctl previous
     '';
 
     config = {

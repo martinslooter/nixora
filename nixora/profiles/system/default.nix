@@ -3,6 +3,8 @@
 {
   networking.networkmanager.enable = true;
 
+  security.polkit.enablePkexecWrapper = true;
+
   services.openssh.enable = true;
   services.flatpak.enable = true;
 
