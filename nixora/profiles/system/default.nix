@@ -19,6 +19,15 @@ in
     services.openssh.enable = true;
     services.flatpak.enable = true;
 
+    virtualisation.podman = {
+      enable = true;
+      dockerCompat = false;
+      dockerSocket.enable = false;
+    };
+
+    # Keep Podman rootless; do not activate the system-level API socket.
+    systemd.sockets.podman.wantedBy = lib.mkForce [];
+
     systemd.services.flatpak-flathub = {
       description = "Configure the Flathub Flatpak remote";
 
@@ -71,6 +80,10 @@ in
       git
       vim
       wget
+      distrobox
     ];
   };
+  imports = [
+    ./toolbox.nix
+  ];
 }
