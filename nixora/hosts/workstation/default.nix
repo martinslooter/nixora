@@ -21,6 +21,9 @@
 
   networking.hostName = "nixora"; # Define your hostname.
 
+  # Disable automatic flatpak updates
+  #nixora.system.flatpak.autoUpdate.enable = false;
+
   # Configure network connections interactively with nmcli or nmtui.
   #networking.networkmanager.enable = true;
 
@@ -126,4 +129,3 @@
   system.stateVersion = "26.11"; # Did you read the comment?
 
 }
-
