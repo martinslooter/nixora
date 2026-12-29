@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   toolbox = pkgs.writeShellScriptBin "toolbox" ''
@@ -167,5 +167,7 @@ EOF
   '';
 in
 {
-  environment.systemPackages = [ toolbox ];
+  config = lib.mkIf config.nixora.features.containers.enable {
+    environment.systemPackages = [ toolbox ];
+  };
 }
