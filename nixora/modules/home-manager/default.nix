@@ -4,27 +4,40 @@ let
   inherit (lib) mkOption types;
 
   nixoraUsers = config.nixora.users;
+  homeUserModules = config.nixora.home.users;
 
   normalUsers = lib.filterAttrs
     (_: user: user.isNormalUser or false)
     nixoraUsers;
 
   homeConfigurations = lib.mapAttrs
-    (name: user: {
-      imports = [
-        ../../profiles/home
-      ];
+    (name: user:
+      let
+        homeUserModule = lib.attrByPath [ name ] null homeUserModules;
+      in
+      {
+        imports = [
+          ../../profiles/home
+        ] ++ lib.optional (homeUserModule != null) homeUserModule;
 
-      home.username = name;
-      home.homeDirectory = user.home or "/home/${name}";
-    })
+        home.username = name;
+        home.homeDirectory = user.home or "/home/${name}";
+      })
     normalUsers;
 in
 {
-  options.nixora.users = mkOption {
-    type = types.attrsOf (types.attrsOf types.unspecified);
-    default = {};
-    description = "User accounts managed by Nixora.";
+  options.nixora = {
+    users = mkOption {
+      type = types.attrsOf (types.attrsOf types.unspecified);
+      default = {};
+      description = "NixOS user accounts managed by Nixora.";
+    };
+
+    home.users = mkOption {
+      type = types.attrsOf types.deferredModule;
+      default = {};
+      description = "User-specific Home Manager modules managed by Nixora.";
+    };
   };
 
   config = {

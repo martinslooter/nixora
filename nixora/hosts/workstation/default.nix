@@ -10,7 +10,9 @@
       ./hardware-configuration.nix
       ../../profiles/base.nix
       ../../profiles/system
+      ../../profiles/hardware/vm
       ../../profiles/desktop/sway
+      ../../users/user
     ];
 
   # nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -65,15 +67,6 @@
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  nixora.users.user = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ];
-    packages = with pkgs; [
-      tree
-    ];
-  };
 
   # programs.firefox.enable = true;
 
