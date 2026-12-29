@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 let
-  theme = import ../../themes/gruvbox-dark.nix;
+  theme = import ../../themes/gruvbox-dark/palette.nix;
 in
 
 {
