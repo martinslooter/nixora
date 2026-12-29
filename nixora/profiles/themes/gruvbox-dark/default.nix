@@ -1,12 +1,17 @@
 { pkgs, ... }:
 
+let
+  nixoraGruvboxDark = import ../nixora-gruvbox-dark {
+    inherit pkgs;
+  };
+in
 {
   gtk = {
     enable = true;
 
     theme = {
-      name = "Gruvbox-Dark";
-      package = pkgs.gruvbox-gtk-theme;
+      name = "Nixora-Gruvbox-Dark";
+      package = nixoraGruvboxDark;
     };
 
     iconTheme = {
@@ -30,4 +35,7 @@
       color-scheme = "prefer-dark";
     };
   };
+
+  home.file.".themes/Nixora-Gruvbox-Dark".source =
+    "${nixoraGruvboxDark}/share/themes/Nixora-Gruvbox-Dark";
 }
