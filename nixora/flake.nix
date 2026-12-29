@@ -11,14 +11,44 @@
   };
 
   outputs = { self, nixpkgs, home-manager, ... }: {
+    nixosModules = {
+      base = ./profiles/base.nix;
+
+      system = {
+        imports = [
+          self.nixosModules.base
+          ./profiles/system
+        ];
+      };
+
+      default = {
+        imports = [
+          self.nixosModules.system
+          home-manager.nixosModules.home-manager
+          ./modules/home-manager
+        ];
+      };
+
+      sway = {
+        imports = [
+          self.nixosModules.default
+          ./profiles/desktop/sway
+        ];
+
+        nixpkgs.overlays = [
+          (import ./overlays/sddm.nix)
+        ];
+      };
+    };
+
     nixosConfigurations.workstation = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
       modules = [
         ({ ... }: {
-           nixpkgs.overlays = [
-              (import ./overlays/sddm.nix)
-           ];
+          nixpkgs.overlays = [
+            (import ./overlays/sddm.nix)
+          ];
         })
 
         ./hosts/workstation/default.nix

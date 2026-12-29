@@ -14,6 +14,14 @@ in
   config = lib.mkIf cfg.enable {
     services.flatpak.enable = true;
 
+    xdg.portal = {
+      enable = true;
+      config.common.default = "gtk";
+      extraPortals = [
+        pkgs.xdg-desktop-portal-gtk
+      ];
+    };
+
     systemd.services.flatpak-flathub = {
       description = "Configure the Flathub Flatpak remote";
 
