@@ -33,6 +33,14 @@
     };
   };
 
+  dconf = {
+    enable = true;
+
+    settings."org/gnome/desktop/interface" = {
+      color-scheme = "prefer-dark";
+    };
+  };
+
   home.pointerCursor = {
     enable = true;
     package = pkgs.adwaita-icon-theme;

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
   theme = import ../../themes/gruvbox-dark.nix;
@@ -181,6 +181,10 @@ in
 
     settings = [
       {
+        include = "${config.home.homeDirectory}/.config/kanshi/wdisplays.conf";
+      }
+
+      {
         profile = {
           name = "default";
           outputs = [
@@ -192,6 +196,16 @@ in
       }
     ];
   };
+
+  xdg.dataFile."applications/network.cycles.wdisplays.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Displays
+    Comment=Configure displays
+    Exec=env WDISPLAYS_KANSHI_CONFIG=${config.home.homeDirectory}/.config/kanshi/wdisplays.conf wdisplays
+    Terminal=false
+    Categories=Settings;
+  '';
 
   services.dunst.enable = true;
 
